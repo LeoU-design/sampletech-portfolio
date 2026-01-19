@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>株式会社サンプルテック｜業務AI・DX支援</title>
+  <meta name="description" content="株式会社サンプルテックは、業務AI・DX支援を行う架空の企業サイトです。" />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --text:#e8eefc;
+      --muted:#b8c3e6;
+      --accent:#6aa7ff;
+      --border:rgba(255,255,255,.12);
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 10% 10%, rgba(106,167,255,.25), transparent 60%),
+        radial-gradient(900px 500px at 90% 30%, rgba(153,106,255,.18), transparent 60%),
+        var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    header{
+      position:sticky; top:0;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.6);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      height:64px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(106,167,255,1), rgba(153,106,255,1));
+      box-shadow: 0 10px 25px rgba(106,167,255,.25);
+    }
+    .menu{display:flex; gap:18px; align-items:center}
+    .menu a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .menu a:hover{color:var(--text)}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid var(--border);
+      color:var(--text);
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+    }
+    .btn:hover{background: rgba(255,255,255,.12)}
+    .hero{
+      padding: 56px 0 28px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .kicker{
+      display:inline-flex;
+      gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      background: rgba(106,167,255,.12);
+      border: 1px solid rgba(106,167,255,.25);
+      color: var(--text);
+      font-weight:700;
+      font-size:13px;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: 44px;
+      line-height:1.15;
+      letter-spacing:-.5px;
+    }
+    .lead{color:var(--muted); font-size:16px; margin:0 0 18px}
+    .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top: 10px}
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(106,167,255,1), rgba(153,106,255,1));
+      border: none;
+    }
+    .btn-primary:hover{filter: brightness(1.05)}
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .card{
+      background: rgba(17,26,51,.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card h3{margin:0 0 6px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .side{
+      background: rgba(17,26,51,.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .side h2{margin:0 0 10px; font-size:18px}
+    .side p{margin:0 0 14px; color:var(--muted); font-size:14px}
+    .badge{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color: var(--muted);
+      font-weight:700;
+      font-size:12px;
+      margin: 0 8px 8px 0;
+      background: rgba(255,255,255,.06);
+    }
+
+    section{padding: 36px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .section-title h2{margin:0; font-size:24px}
+    .section-title p{margin:0; color:var(--muted); font-size:14px}
+
+    .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap: 14px}
+
+    /* Chat embed area */
+    .chat-wrap{
+      background: rgba(17,26,51,.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+    }
+    .chat-head{
+      display:flex; justify-content:space-between; align-items:center;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+    }
+    .chat-head strong{font-size:14px}
+    .chat-head span{color:var(--muted); font-size:12px}
+    .chat-iframe{
+      width:100%;
+      height: 640px;
+      border:0;
+      display:block;
+      background: #0a0f1f;
+    }
+    .note{
+      color:var(--muted);
+      font-size:13px;
+      margin-top: 10px;
+    }
+
+    footer{
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr}
+      .cards{grid-template-columns: 1fr}
+      .grid-2{grid-template-columns: 1fr}
+      h1{font-size: 36px}
+      .chat-iframe{height: 600px}
+      .menu{display:none}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true"></span>
+        <span>株式会社サンプルテック</span>
+      </a>
+      <nav class="menu" aria-label="主要メニュー">
+        <a href="#service">サービス</a>
+        <a href="#cases">導入例</a>
+        <a href="#chat">AIチャット</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
+      <a class="btn" href="#chat">AIに相談する</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">業務AI・DX支援｜生成AIでムダ時間を削減</div>
+        <h1>社内問い合わせ・資料検索を<br/>“即使えるAI”に。</h1>
+        <p class="lead">
+          株式会社サンプルテックは、社内FAQ／マニュアル検索（RAG）や業務自動化を支援する架空企業です。
+          下のチャットから、導入の相談やデモ体験ができます。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#chat">デモを試す</a>
+          <a class="btn" href="#service">サービスを見る</a>
+        </div>
+
+        <div class="cards" id="service">
+          <div class="card">
+            <h3>社内FAQチャットボット</h3>
+            <p>就業規則・手順書・FAQを根拠に回答。担当者への問い合わせを削減。</p>
+          </div>
+          <div class="card">
+            <h3>マニュアル検索（RAG）</h3>
+            <p>PDF/ドキュメントを登録し、自然文で検索。根拠を提示して安心。</p>
+          </div>
+          <div class="card">
+            <h3>定型業務の自動化</h3>
+            <p>問い合わせ一次対応、文書作成、手順案内などをチャットで自動化。</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="会社情報">
+        <h2>サンプルテックについて</h2>
+        <p>※架空の企業ページです（ポートフォリオ用）。</p>
+        <div>
+          <span class="badge">業務AI導入</span>
+          <span class="badge">Dify構築</span>
+          <span class="badge">RAG</span>
+          <span class="badge">運用改善</span>
+        </div>
+        <p class="note">
+          右下のボタン型ウィジェットではなく、ページ内に“埋め込み表示”する例として作っています。
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>導入イメージ</h2>
+        <p>よくある相談例（デモ）</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>例：総務・人事</h3>
+          <p>「有給申請」「経費精算」「勤怠ルール」などの質問対応を一次自動化。</p>
+        </div>
+        <div class="card">
+          <h3>例：現場・運用</h3>
+          <p>点検手順、トラブル時の連絡先、申請フローをチャットで案内。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chat">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>AIチャット（埋め込みデモ）</h2>
+        <p>Dify WebApp を iframe で埋め込み</p>
+      </div>
+
+      <div class="chat-wrap">
+        <div class="chat-head">
+          <strong>サンプルテックAI（デモ）</strong>
+          <span>※実運用では貴社資料で構築</span>
+        </div>
+
+        <!-- ✅ ここが埋め込み本体：Difyの公開URLに差し替える -->
+        <iframe
+          class="chat-iframe"
+          src="https://udify.app/chat/tDTsZMylwK1p0ZF1"
+          allow="microphone"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          title="Dify Chatbot"
+        ></iframe>
+      </div>
+
+      <p class="note">
+        置き換えポイント：<code>src</code> のURLを、Difyの <b>Publish → Embed</b> で取得したURLに差し替えてください。
+      </p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-title">
+        <h2>お問い合わせ</h2>
+        <p>フォーム風（デモ）</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>相談例</h3>
+          <p>・社内規程/FAQをAIにしたい<br/>・問い合わせ対応を減らしたい<br/>・まずはPoCで試したい</p>
+        </div>
+        <div class="card">
+          <h3>連絡先（ダミー）</h3>
+          <p>メール：contact@example.com<br/>受付：平日 9:00-18:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    © SampleTech Inc.（架空）｜Portfolio Demo
+  </div>
+</footer>
+
+</body>
+</html>
